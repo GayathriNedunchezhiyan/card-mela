@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en" class="locked">
+<head>
+<meta charset="utf-8">
+<!-- EDIT USERNAMES AND PASSWORDS HERE. One line per person: "username": "password",
+     These are plain text: anyone who views this file or the page source can read them. -->
+<script>
+const USERS = {
+  "gayathri": "newcardgame",
+  "gayathrin": "newcard_game",
+};
+</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Card Mela</title>
+<meta name="description" content="A playful credit card recommender game for Axis Bank cards in India. You build a town by stacking monthly spending into buildings, and cartoon cards race live on yearly value after fees. Includes a winner reveal, best two-card team, badges and a rulebook. Burgundy and gold arcade look. Also known as a card finder, card picker or rewards calculator. Independent prototype.">
+<meta name="theme-color" content="#97144d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='6' width='28' height='20' rx='4' fill='%23ffc94a'/%3E%3Cpath d='M2 12h28' stroke='%233a0a20' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Mukta:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#97144d,#2a0717);--ink:light-dark(#3a0a20,#ffeef3);--panel:light-dark(#fffaf8,#4a1229);--soft:light-dark(#fbe3ea,#651d3b);--hot:light-dark(#97144d,#ff9dbb);--gold:#ffc94a;--track:light-dark(#560a2c,#17030c);--line:light-dark(#3a0a20,#a8597a);--mute:light-dark(#7a4459,#e6b9c8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Mukta,system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+h1,h2,h3,b.n{font-family:"Baloo 2",Mukta,sans-serif;font-weight:800;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,6vw,52px)}h2{font-size:28px}h3{font-size:20px}p{margin:0;max-width:68ch}
+.w{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
+button,select,input[type=number]{font:600 16px/1.2 Mukta,sans-serif;color:inherit;min-height:44px;border:2px solid var(--line);border-radius:12px;background:var(--panel);padding:6px 14px}
+button{cursor:pointer}button:active{transform:translateY(2px)}
+button.go{background:var(--gold);color:#3a0a20;border-color:#3a0a20;box-shadow:0 4px 0 #3a0a20;font-weight:700}
+button[aria-pressed=true]{background:#97144d;color:#fff;border-color:#97144d}
+:focus-visible{outline:3px solid #1390d6;outline-offset:2px}
+input[type=range]{width:100%;height:44px;accent-color:var(--hot);margin:0}
+.panel{background:var(--panel);border:2px solid var(--line);border-radius:20px;padding:18px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.small{font-size:14px;color:var(--mute)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<meta name="robots" content="noindex,nofollow">
+<style>
+html.locked body>*:not(#gate){display:none!important}html:not(.locked) #gate{display:none}
+#gate{color-scheme:light;position:fixed;inset:0;overflow:auto;display:grid;place-items:center;padding:16px;background:#ffc94a;color:#3a0a20}
+#gate form{width:100%;max-width:380px;background:#fffaf8;border:3px solid #3a0a20;border-radius:20px;padding:24px;display:grid;gap:14px}#gate svg{width:84px}#gate h1{font-size:34px}
+#gate label{display:grid;gap:4px;font-weight:600}#gate input,#gate button{font:600 16px/1.2 Mukta,system-ui,sans-serif;min-height:48px;width:100%;border:2px solid #3a0a20;border-radius:12px;padding:8px 12px;background:#fff;color:#3a0a20}#gate button{background:#3a0a20;color:#fff}#g-m{min-height:24px;color:#a3122f;font-weight:600}#gate small{font-size:14px;color:#6b3a4e}
+</style>
+</head>
+<body>
+<div id="gate"><form id="g-f"><svg viewBox="0 0 42 32" aria-hidden="true"><path d="M13 23l-4 8M28 23l5 7" stroke="#3a0a20" stroke-width="3" stroke-linecap="round"/><rect x="2" y="2" width="38" height="23" rx="5" fill="#1f8fc9" stroke="#3a0a20" stroke-width="2"/><path d="M3 8h36" stroke="#0005" stroke-width="4"/><circle cx="25" cy="15" r="3.4" fill="#fff"/><circle cx="33" cy="15" r="3.4" fill="#fff"/><circle cx="26" cy="15" r="1.6"/><circle cx="34" cy="15" r="1.6"/></svg>
+<h1>Card Mela</h1><p>Private preview. Use the details you were given for this site.</p>
+<label>Username<input id="g-u" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
+<label>Password<input id="g-p" type="password" autocomplete="current-password" required></label>
+<button>Open the site</button><div id="g-m" role="alert"></div>
+<small>This is an independent project, not a bank website. Never enter your banking username, password, PIN or OTP here.</small></form></div>
+<script>
+{
+const $=i=>document.getElementById(i),open=()=>document.documentElement.classList.remove('locked');
+try{if(sessionStorage.getItem('card-mela-in')==='yes')open()}catch{}
+$('g-f').onsubmit=e=>{e.preventDefault();const u=$('g-u').value.trim().toLowerCase(),p=$('g-p').value;
+ if(Object.entries(USERS).some(([a,b])=>a.trim().toLowerCase()===u&&b===p)){try{sessionStorage.setItem('card-mela-in','yes')}catch{}$('g-p').value='';open();scrollTo(0,0)}
+ else $('g-m').textContent='That username or password isn’t right.'};
+}
+</script>
+<style>
+header{padding-block:22px 14px;color:#fff}header .small{color:#ffd9e4}header .row{justify-content:space-between;gap:12px 24px}
+#main{display:grid;gap:18px}@media(min-width:1000px){#main{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);grid-template-rows:auto 1fr;align-items:start}#race{grid-area:1/2;align-self:stretch}}
+.town{border:2px solid var(--line);border-radius:20px;overflow:hidden;background:var(--panel)}
+.sky{position:relative;background:linear-gradient(light-dark(#f07f9f,#2a0a2a),light-dark(#ffe6cf,#8a2f55));padding:14px 10px 0;overflow:hidden}
+.sky>svg{position:absolute;inset:0;width:100%;height:100%}
+#blds{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 6px}
+@media(min-width:640px){#blds{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.b{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:214px;padding:0;border:0;background:none;border-radius:10px 10px 0 0;color:#3a0a20}
+.b .t{width:74%;max-width:78px;border:2px solid #3a0a20;border-bottom:0;border-radius:8px 8px 0 0;background-color:var(--c);background-image:linear-gradient(90deg,transparent 60%,#0002 60%),radial-gradient(#fff6 0 0);transition:height .35s cubic-bezier(.3,1.6,.5,1);position:relative;overflow:hidden}
+.b .t i{position:absolute;inset:36px 9px 0;background:repeating-linear-gradient(#ffeaa0 0 8px,transparent 8px 16px);-webkit-mask:repeating-linear-gradient(90deg,#000 0 10px,transparent 10px 18px);mask:repeating-linear-gradient(90deg,#000 0 10px,transparent 10px 18px)}
+.b .t svg{position:absolute;top:4px;left:50%;margin-left:-14px;width:28px;height:28px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.b .l{width:100%;background:#fffaf0;border:2px solid #3a0a20;border-radius:6px;font:600 13px/1.15 Mukta,sans-serif;padding:4px 2px;height:66px;display:grid;align-content:center;text-align:center}
+.b .l b{font-size:14px}@media(max-width:639px){.b .l{font-size:12.5px;line-height:1.05}}.b.on .l{background:#3a0a20;color:#fff}.b.zero .t{filter:grayscale(.75) opacity(.75)}
+.coin{position:absolute;width:22px;height:22px;border-radius:50%;background:#ffcb3d;border:2px solid #3a0a20;top:0;left:50%;margin-left:-11px;animation:drop .5s ease-in forwards;pointer-events:none}
+@keyframes drop{to{transform:translateY(110px);opacity:.2}}
+.desk{padding:14px 16px;border-top:2px solid var(--line);display:grid;gap:10px}
+.edit{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center}.edit input[type=number]{width:120px}
+</style>
+<header class="w"><div class="row"><div><h1>Card Mela</h1><p>Build your monthly spending town. Axis Bank cards race on what they’d really earn you.</p></div>
+<div id="badges" class="row" aria-label="Badges"></div></div>
+<p class="small" style="margin-top:6px">Independent prototype, not affiliated with or endorsed by Axis Bank. Card terms checked 25 December 2026.</p></header>
+<main class="w" id="main">
+<section class="town" aria-label="Spending town">
+<div class="sky"><svg viewBox="0 0 800 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="690" cy="70" r="44" fill="#ffdf6b"/><g fill="#fff" opacity=".75"><path d="M90 90q8-34 44-26 22-32 54-6 40-4 38 32z"/><path d="M430 60q6-24 32-18 18-24 42-4 28-2 26 22z"/></g><path d="M0 330q130-120 270-40t260-30 270 20v180H0z" fill="#b5386c" opacity=".35"/><path d="M0 390q180-90 380-20t420-30v120H0z" fill="#7c1040" opacity=".4"/></svg>
+<div id="blds"></div></div>
+<div class="desk"><div class="row" style="justify-content:space-between"><h3 id="ename"></h3><span id="etip" class="small"></span></div>
+<div class="edit"><button id="minus" aria-label="Remove one coin">−</button><input type="range" id="erange" min="0" max="60000" step="500" aria-label="Monthly amount slider"><button id="plus" aria-label="Add one coin">+</button></div>
+<div class="row"><label class="row">₹ <input type="number" id="enum" min="0" max="1000000" step="100" inputmode="numeric" aria-label="Exact monthly amount"></label><span class="small">a month</span>
+<label class="row small">Coin size <select id="step"><option value="500">₹500</option><option value="1000">₹1,000</option><option value="5000">₹5,000</option></select></label>
+<button id="undo">Undo</button><button id="clear">Clear town</button></div>
+<div class="row"><span class="small">Start from a sample town:</span><span class="row" id="presets"></span></div></div>
+</section>
+<style>
+#race{background:var(--track);color:#fff;border:2px solid var(--line);border-radius:20px;padding:18px 16px}
+#lanes{position:relative;margin-top:12px;transition:height .4s}
+.lane{position:absolute;left:0;right:0;height:64px;transition:top .5s;font-size:15px}
+.lane .h{display:flex;justify-content:space-between;gap:8px;line-height:1.2}.lane .h b{white-space:nowrap}
+.strip{position:relative;height:40px;border-bottom:3px dashed #ffffff55;margin-right:8px}
+.run{position:absolute;bottom:-3px;width:42px;height:32px;transition:left .7s cubic-bezier(.3,1.2,.5,1);animation:bob .5s infinite alternate}
+@keyframes bob{to{transform:translateY(-3px)}}
+.lane.lead .h{color:#ffcb3d}
+#out{margin-top:10px;font-size:14px;color:#ffd3e0}#out summary{min-height:44px;display:flex;align-items:center;cursor:pointer}#out ul{margin:0;padding-left:18px}
+#rules{display:grid;gap:12px}
+.sw{display:flex;gap:10px;align-items:center;min-height:44px}.sw input{width:22px;height:22px;accent-color:var(--hot);flex:none}
+</style>
+<section id="race"><h2>Live race</h2><p style="font-size:14px;color:#ffd3e0">Yearly value after fees and GST, from your second year</p><div id="lanes"></div><details id="out"><summary id="outs"></summary><ul id="outl"></ul></details></section>
+<section class="panel" id="rules"><h2>Race rules</h2>
+<label for="inc">Yearly income: <b id="incv"></b></label><input type="range" id="inc" min="1" max="30" step="1">
+<div><div class="small">Highest yearly fee you’d accept</div><div class="row" id="fee"></div></div>
+<div><div class="small">Reward you want</div><div class="row" id="kind"></div></div>
+<label class="sw"><input type="checkbox" id="offer"><span>Use current lifetime-free offers<br><span class="small">My Zone, Neo and Privilege. The Visa offers on My Zone and Privilege are reported to end 31 December 2026.</span></span></label>
+<label class="sw"><input type="checkbox" id="paused"><span>Include cards reported as paused<br><span class="small">ACE, Atlas and Cashback, if you already hold one</span></span></label></section>
+<section class="panel"><h2>Tag team</h2><p style="margin:8px 0 12px">Two cards can beat one when each handles what it’s best at. This tries every pairing and every split of your town.</p><button class="go" id="team">Find my best pair</button><div id="teamo" aria-live="polite"></div></section>
+</main>
+<style>
+
+.cmp{display:grid;grid-template-columns:104px minmax(0,1fr);gap:4px 10px;align-items:center;margin-top:12px;font-size:14px}
+.bar{height:15px;border-radius:0 6px 6px 0;background:var(--c);min-width:2px}.br{display:flex;align-items:center;gap:6px;line-height:1.2}.br span{flex:none}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.pair>div{border-radius:14px;padding:14px;background:var(--soft)}
+#book details{border-top:2px solid var(--soft)}#book summary{min-height:48px;display:flex;justify-content:space-between;align-items:center;gap:12px;cursor:pointer;font-weight:700}#book details>div{padding-bottom:14px;display:grid;gap:6px}a{color:inherit}
+</style>
+<div class="w"><section class="panel" id="book" style="margin-top:18px"><h2>Rulebook</h2><p style="margin:8px 0 12px">What the race uses for each card. EDGE Reward Points count as ₹0.20 and EDGE Miles as ₹1 on Travel EDGE; airline transfers can differ.</p><div id="bookl"></div>
+<h3 style="margin-top:18px">What isn’t counted</h3><p style="margin-top:6px">Welcome gifts, lounge visits, movie and dining offers, fuel surcharge waivers, Atlas tier bonuses, redemption charges and interest. Income limits come from comparison sites, and approval is always the bank’s decision. Bills and fuel are assumed not to count towards most fee waivers. These are estimates, not financial advice, so confirm terms with the bank before applying.</p></section></div>
+<style>
+#dock{position:fixed;inset:auto 0 0;background:#3a0a20;color:#fff;border-top:3px solid var(--gold);z-index:5}#dock .w{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:10px}#dock button{border-color:#fff;box-shadow:none}
+dialog{width:min(560px,calc(100vw - 24px));max-height:92dvh;overflow:auto;border:3px solid #3a0a20;border-radius:24px;background:var(--panel);color:var(--ink);padding:20px}dialog::backdrop{background:#17030cdd}
+#pack{display:grid;place-items:center;width:210px;height:280px;margin:14px auto;border-radius:12px;border:3px solid #3a0a20;background:repeating-linear-gradient(45deg,#97144d 0 22px,#b8286a 22px 44px);color:#fff;font:800 28px/1.05 "Baloo 2",sans-serif;animation:wob 1.2s infinite}
+@keyframes wob{0%,60%{transform:rotate(0)}70%{transform:rotate(-4deg)}80%{transform:rotate(4deg)}90%{transform:rotate(-2deg)}}
+.big{position:relative;aspect-ratio:1.586;width:min(320px,100%);margin:14px auto;border-radius:16px;border:3px solid #3a0a20;background:var(--c);color:#fff;padding:16px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;animation:pop .6s cubic-bezier(.3,1.5,.5,1)}
+@keyframes pop{from{transform:rotateY(90deg) scale(.6)}}
+.big::before{content:"";position:absolute;right:-60px;top:-50px;width:210px;height:210px;border-radius:50%;background:#fff3}.big *{position:relative}
+.cf{position:absolute;top:0;width:9px;height:14px;animation:fall 1.8s ease-in forwards;pointer-events:none}@keyframes fall{to{transform:translateY(520px) rotate(700deg);opacity:0}}
+.res{display:grid;gap:12px}.res .note{background:var(--soft);border-radius:12px;padding:12px}
+.bdg{width:44px;height:44px;border-radius:50%;padding:0;display:grid;place-items:center;background:transparent;border:2px dashed #ffd9e4;color:#ffd9e4;opacity:.85}.bdg.got{background:var(--gold);border:2px solid #fff;color:#3a0a20;opacity:1}.bdg svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#3a0a20;color:#fff;border:2px solid #ffcb3d;border-radius:14px;padding:10px 16px;z-index:9;width:max-content;max-width:calc(100vw - 32px)}#toast:empty{display:none}
+</style>
+<div id="dock"><div class="w"><div id="lead" style="line-height:1.25"></div><button class="go" id="open">Reveal winner</button></div></div>
+<dialog id="dlg" aria-label="Winner reveal"><div id="dlgb"></div></dialog><div id="toast" role="status"></div>
+<script>
+{
+const $=i=>document.getElementById(i),R=n=>(n<0?'−₹':'₹')+Math.round(Math.abs(n)).toLocaleString('en-IN');
+const CATS=[
+['flip','Flipkart, Cleartrip','#2f6fde','M3 4h3l3 11h9l3-8H7M10 20h.1M17 20h.1'],
+['myn','Myntra','#e0408c','M8 3 3 7l3 4 2-1v11h8V10l2 1 3-4-5-4q-4 4-8 0'],
+['web','Other online shops','#7d4bd1','M4 5h16v11H4zM2 20h20'],
+['swig','Swiggy, Uber','#ef7d22','M6 18a2 2 0 1 0 .1 0M18 18a2 2 0 1 0 .1 0M8 18h7q0-6 4-6L17 5h-3M3 12h8v4'],
+['zom','Zomato, Blinkit','#d63a35','M4 10q8-10 16 0zM3 14h18M5 18h14'],
+['shop','Grocery, clothes stores','#2b9a58','M4 10h16l-2 10H6zM8 10l4-7 4 7'],
+['air','Airtel bills','#c22a55','M8 2h8v20H8zM11 18h2'],
+['bill','Electricity, gas','#d79a00','M13 2 5 14h6l-1 8 9-13h-7z'],
+['fuel','Fuel (IndianOil)','#0f8f9c','M4 21V4h9v17zM4 10h9M13 12h3v5q2 3 3 0V8l-3-3'],
+['fly','Flights, booked direct','#1f8fc9','M2 13l20-9-6 17-4-7zM12 14l10-10'],
+['rest','Dining, everything else','#6b5a4a','M7 3v18M4 3v5q3 4 6 0V3M17 21V3q-5 4-3 10h3']
+];
+const IDS=CATS.map(c=>c[0]),NAME=Object.fromEntries(CATS.map(c=>[c[0],c[1]]));
+const BASIC=['air','bill','fuel'];
+const flat=(s,r,zero=BASIC)=>Object.fromEntries(IDS.map(i=>[i,zero.includes(i)?0:s[i]*r]));
+const pool=(o,s,ids,total)=>{const t=ids.reduce((a,i)=>a+s[i],0);ids.forEach(i=>o[i]=t?total*s[i]/t:0)};
+const sum=(s,ids=IDS)=>ids.reduce((a,i)=>a+s[i],0);
+const AX='https://www.axis.bank.in/cards/credit-card/',ED='https://www.axis.bank.in/offers-rewards/axis-edge-rewards/credit-card';
+const CARDS=[
+{id:'flipkart',n:'Flipkart Axis',c:'#2f6fde',k:'cash',fee:500,wv:350000,inc:3,all:1,url:AX+'flipkart-axisbank-credit-card',
+ t:'5% on Flipkart and Cleartrip and 7.5% on Myntra, each capped at ₹4,000 a quarter. 4% on Swiggy and Uber with no cap. 1% elsewhere. The race treats Flipkart and Cleartrip as sharing one cap.',
+ e:s=>{const o=flat(s,.01);o.flip=Math.min(s.flip*.05,4000/3);o.myn=Math.min(s.myn*.075,4000/3);o.swig=s.swig*.04;return o}},
+{id:'airtel',n:'Airtel Axis',c:'#c22a55',k:'cash',fee:500,wv:200000,inc:3,url:AX+'airtel-axis-bank-credit-card',
+ t:'25% on Airtel bills and 10% on electricity and gas in the Airtel Thanks app. Those are capped at 2x and 1x the 1% base cashback you earn that month. 10% wallet credit on Zomato and Blinkit, up to ₹200 each; the race assumes an even split.',
+ e:s=>{const o=flat(s,.01),b=sum(o)-o.zom;o.air=Math.min(s.air*.25,2*b);o.bill=Math.min(s.bill*.1,b);o.zom=Math.min(s.zom*.1,400);return o}},
+{id:'indianoil',n:'IndianOil Axis',c:'#ef7d22',k:'points',fee:500,wv:350000,inc:3,all:1,url:AX+'indianoil-axis-bank-credit-card',
+ t:'4% back on IndianOil fuel, on up to ₹5,000 a month. 1% on online shopping, on up to ₹5,000 a month. 0.2% elsewhere.',
+ e:s=>{const o=flat(s,.002);o.fuel=Math.min(s.fuel,5000)*.04;pool(o,s,['flip','myn','web'],Math.min(s.flip+s.myn+s.web,5000)*.01);return o}},
+{id:'neo',n:'Neo',c:'#0f8f9c',k:'points',fee:250,wv:100000,ltf:1,inc:0,url:AX+'axis-bank-neo-credit-card',
+ t:'1 point per ₹200, about 0.1%. Its real appeal is partner discounts, which the race doesn’t count.',e:s=>flat(s,.001)},
+{id:'myzone',n:'My Zone',c:'#e0408c',k:'points',fee:500,ltf:1,inc:0,ms:[150000,200],url:AX+'axis-bank-my-zone-credit-card',
+ t:'4 points per ₹200, about 0.4%. 1,000 bonus points at ₹1.5 lakh a year. Movie offer not counted.',e:s=>flat(s,.004)},
+{id:'privilege',n:'Privilege',c:'#4d5bbd',k:'points',fee:1500,wv:500000,ltf:1,inc:3,ms:[250000,2000],url:ED,
+ t:'10 points per ₹200, about 1%. 10,000 bonus points (₹2,000) at ₹2.5 lakh a year.',e:s=>flat(s,.01)},
+{id:'select',n:'Select',c:'#7d4bd1',k:'points',fee:3000,wv:800000,inc:6,ms:[300000,1000],url:AX+'axis-bank-select-credit-card',
+ t:'10 points per ₹200, about 1%. Doubled at department, grocery and clothing stores, on up to ₹20,000 a month. 5,000 bonus points at ₹3 lakh a year.',
+ e:s=>{const o=flat(s,.01);o.shop+=Math.min(s.shop,20000)*.01;return o}},
+{id:'horizon',n:'Horizon',c:'#1f8fc9',k:'points',fee:3000,inc:null,ren:1500,url:AX+'axis-horizon-credit-card',
+ t:'5 EDGE Miles per ₹100 on Travel EDGE and airline sites, 2 per ₹100 elsewhere. 1,500 miles at each renewal. No spend-based fee waiver. Income requirement not confirmed.',
+ e:s=>{const o=flat(s,.02);o.fly=s.fly*.05;return o}},
+{id:'magnus',n:'Magnus',c:'#8a2f3f',k:'points',fee:12500,wv:2500000,inc:24,url:ED,
+ t:'12 points per ₹200, about 1.2%. Uses the rates reported from 1 January 2027: 24 per ₹200 above ₹1.5 lakh a month, with the extra capped at 20,000 points. The fee is reported to rise to ₹15,000 on 1 July 2027.',
+ e:s=>{const o=flat(s,.012),t=sum(s)-s.air-s.bill-s.fuel,x=Math.min(Math.max(0,t-150000)*.012,4000);if(t)IDS.forEach(i=>o[i]*=1+x/(t*.012));return o}},
+{id:'ace',n:'ACE',c:'#2b9a58',k:'cash',fee:499,wv:200000,inc:3,off:1,url:ED,
+ t:'5% on bills and recharges through Google Pay and 4% on Swiggy, Zomato and Ola, sharing a ₹500 monthly cap. 1.5% elsewhere. The 4% is applied to both food buildings.',
+ e:s=>{const o=flat(s,.015),x={air:s.air*.05,bill:s.bill*.05,swig:s.swig*.04,zom:s.zom*.04},t=x.air+x.bill+x.swig+x.zom,f=t>500?500/t:1;for(const i in x)o[i]=x[i]*f;return o}},
+{id:'cashback',n:'Axis Cashback',c:'#b8860b',k:'cash',fee:1000,wv:400000,inc:null,off:1,url:AX+'cashback-credit-card',
+ t:'Online spending earns 2% up to ₹5,000, 5% up to ₹40,000 and 7% above that, capped at ₹4,000 a month. 0.75% offline and on travel. 0.5% on utilities, up to ₹100.',
+ e:s=>{const o=flat(s,.0075),on=['flip','myn','web','swig','zom'],x=sum(s,on);pool(o,s,on,Math.min(4000,Math.min(x,5000)*.02+Math.max(0,Math.min(x,40000)-5000)*.05+Math.max(0,x-40000)*.07));o.bill=Math.min(100,s.bill*.005);return o}},
+{id:'atlas',n:'Atlas',c:'#34405e',k:'points',fee:5000,inc:12,off:1,url:AX+'axis-bank-atlas-credit-card',
+ t:'5 EDGE Miles per ₹100 on direct flights and hotels, up to ₹2 lakh a month. 2 per ₹100 elsewhere. No spend-based fee waiver. The renewal fee is reported to double to ₹10,000 on 1 July 2027.',
+ e:s=>{const o=flat(s,.02);o.fly=Math.min(s.fly,200000)*.05+Math.max(0,s.fly-200000)*.02;return o}}
+];
+const T=a=>Object.fromEntries(IDS.map((x,i)=>[x,a[i]*1000]));
+const PRE={'First job':[4,1.5,3,3,2.5,6,1,2,2,0,5],'Student':[1.5,1,1,1,1.5,1,.5,0,.5,0,1.5],'Family home':[6,3,6,2,3,18,1.5,5,6,2,10],'Online shopper':[15,8,8,4,3,3,1,1.5,1,0,4],'Frequent flyer':[3,2,6,6,4,8,1.5,3,3,30,20]};
+let S={s:T(PRE['First job']),sel:'flip',step:1000,inc:8,fee:99999,kind:'any',offer:new Date()<new Date(2027,0,1),paused:false,got:[],h:[]};
+const calc=(c,s)=>{const e=c.e(s),spend=12*(sum(s)-(c.all?0:s.air+s.bill+s.fuel)),rew=12*sum(e),ms=c.ms&&spend>=c.ms[0]?c.ms[1]:0,base=S.offer&&c.ltf?0:c.fee,wv=!!(c.wv&&spend>=c.wv),fee=wv?0:base*1.18;return{c,e,spend,rew,ms,ren:c.ren||0,base,wv,fee,net:rew+ms+(c.ren||0)-fee}};
+const why=c=>c.off&&!S.paused?'reported as not taking applications':c.inc&&S.inc<c.inc?`needs about ₹${c.inc} lakh income`:(S.offer&&c.ltf?0:c.fee)>S.fee?`fee is ${R(c.fee)} + GST`:S.kind!=='any'&&c.k!==S.kind?(c.k==='cash'?'earns cashback':'earns points or miles'):'';
+const rank=()=>CARDS.filter(c=>!why(c)).map(c=>calc(c,S.s)).sort((a,b)=>b.net-a.net);
+const BD=[['town','Town planner: fill five buildings','M3 21V9h7v12M10 21V4h9v17M14 8h1M14 12h1'],['leak','Leak finder: select a building where the leader earns nothing','M12 3q-7 9-7 13a7 7 0 0 0 14 0q0-4-7-13'],['reveal','Pack opener: reveal your winner','M5 7h14v14H5zM5 7l3-4h8l3 4M12 7v14'],['team','Matchmaker: find your best pair','M9 12a5 5 0 1 1 .1 0M15 20a5 5 0 1 1 .1 0']];
+let tt;const toast=m=>{$('toast').textContent=m;clearTimeout(tt);tt=setTimeout(()=>$('toast').textContent='',2600)};
+const badge=k=>{if(!S.got.includes(k)){S.got.push(k);toast('Badge earned. '+BD.find(b=>b[0]===k)[1].split(':')[0]);badges()}};
+const badges=()=>$('badges').innerHTML=BD.map(b=>`<button class="bdg ${S.got.includes(b[0])?'got':''}" data-t="${b[1]}" aria-label="${b[1]}${S.got.includes(b[0])?' (earned)':''}" title="${b[1]}"><svg viewBox="0 0 24 24"><path d="${b[2]}"/></svg></button>`).join('');
+const runner=c=>`<svg viewBox="0 0 42 32"><path d="M13 23l-4 8M28 23l5 7" stroke="#fff" stroke-width="3" stroke-linecap="round"/><rect x="2" y="2" width="38" height="23" rx="5" fill="${c}" stroke="#fff" stroke-width="2"/><path d="M3 8h36" stroke="#0004" stroke-width="4"/><circle cx="25" cy="15" r="3.4" fill="#fff"/><circle cx="33" cy="15" r="3.4" fill="#fff"/><circle cx="26" cy="15" r="1.6" fill="#111"/><circle cx="34" cy="15" r="1.6" fill="#111"/><path d="M26 20q3 3 6 0" stroke="#fff" stroke-width="1.8" fill="none"/></svg>`;
+$('blds').innerHTML=CATS.map(([i,n,c,p])=>`<button class="b" data-i="${i}" style="--c:${c}"><span class="t"><i></i><svg viewBox="0 0 24 24"><path d="${p}"/></svg></span><span class="l"><span>${n}</span><b></b></span></button>`).join('');
+$('lanes').innerHTML=CARDS.map(c=>`<div class="lane" id="l-${c.id}"><div class="h"><span></span><b></b></div><div class="strip"><div class="run" style="left:0">${runner(c.c)}</div></div></div>`).join('');
+$('presets').innerHTML=Object.keys(PRE).map(p=>`<button data-p="${p}">${p}</button>`).join('');
+const opts=(el,key,a)=>{el.innerHTML=a.map(([v,l])=>`<button data-v="${v}">${l}</button>`).join('');el.onclick=e=>{const b=e.target.closest('button');if(b){S[key]=key==='fee'?+b.dataset.v:b.dataset.v;draw()}}};
+opts($('fee'),'fee',[[0,'Free only'],[500,'₹500'],[1500,'₹1,500'],[3000,'₹3,000'],[99999,'Any']]);
+opts($('kind'),'kind',[['any','Any'],['cash','Cashback'],['points','Points or miles']]);
+const save=()=>{try{localStorage.setItem('card-derby',JSON.stringify(S))}catch{}};
+const draw=()=>{
+ const r=rank(),L=r[0],top=Math.max(1,L?L.net:1);
+ document.querySelectorAll('.b').forEach(b=>{const i=b.dataset.i,v=S.s[i];b.querySelector('.t').style.height=36+Math.min(106,Math.sqrt(v)*.62)+'px';b.querySelector('.l b').textContent=R(v);b.classList.toggle('on',S.sel===i);b.classList.toggle('zero',!v)});
+ const v=S.s[S.sel];$('ename').textContent=NAME[S.sel];$('erange').value=v;if(document.activeElement!==$('enum'))$('enum').value=v;$('step').value=S.step;
+ $('etip').textContent=!L?'':!v?'Tap the building to stack a coin':L.e[S.sel]<.01?`${L.c.n} earns nothing here`:`${L.c.n} earns ${R(L.e[S.sel])} a month here`;
+ $('undo').disabled=!S.h.length;
+ CARDS.forEach(c=>{const k=r.findIndex(x=>x.c===c),el=$('l-'+c.id);el.style.display=k<0?'none':'';if(k<0)return;el.style.top=k*70+'px';el.classList.toggle('lead',!k);el.querySelector('span').textContent=(k+1)+'. '+c.n;el.querySelector('b').textContent=R(r[k].net);el.querySelector('.run').style.left=`calc((100% - 42px)*${Math.max(0,r[k].net/top).toFixed(3)})`});
+ $('lanes').style.height=r.length*70+'px';
+ const o=CARDS.filter(why);$('out').hidden=!o.length;$('outs').textContent=`${o.length} ${o.length===1?'card':'cards'} not racing`;$('outl').innerHTML=o.map(c=>`<li>${c.n}: ${why(c)}</li>`).join('');
+ $('inc').value=S.inc;$('incv').textContent=S.inc>=30?'₹30 lakh or more':`₹${S.inc} lakh`;$('offer').checked=S.offer;$('paused').checked=S.paused;
+ for(const k of['fee','kind'])$(k).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(S[k])===b.dataset.v));
+ $('lead').innerHTML=L?`<span style="font-size:14px">In the lead</span><br><b>${L.c.n}, ${R(L.net)} a year</b>`:'<b>No card fits these rules</b>';$('open').disabled=!L||!sum(S.s);
+ if(IDS.filter(i=>S.s[i]>0).length>=5&&S.h.length)badge('town');
+ $('teamo').innerHTML='';
+ $('bookl').querySelectorAll('[data-f]').forEach(x=>{const c=CARDS.find(c=>c.id===x.dataset.f);x.textContent=S.offer&&c.ltf?'Free on offer':R(c.fee)+' + GST'});
+ save()};
+$('bookl').innerHTML=CARDS.map(c=>`<details><summary><span>${c.n}${c.off?' (paused)':''}</span><span class="small" data-f="${c.id}"></span></summary><div><p>${c.t}</p><p class="small">${c.wv?`Yearly fee waived at ₹${(c.wv/1e5).toLocaleString('en-IN')} lakh of spending.`:'No spend-based fee waiver found.'} ${c.inc?`Reported income: about ₹${c.inc} lakh a year.`:''}</p><a href="${c.url}" target="_blank" rel="noopener">Official Axis Bank page</a></div></details>`).join('');
+const push=()=>{S.h.push({...S.s});if(S.h.length>40)S.h.shift()};
+const set=(v,p=true)=>{if(p)push();S.s[S.sel]=Math.max(0,Math.min(1e6,Math.round(+v||0)));draw()};
+const leak=()=>{const L=rank()[0];if(L&&S.s[S.sel]>0&&L.e[S.sel]<.01)badge('leak')};
+$('blds').onclick=e=>{const b=e.target.closest('.b');if(!b)return;const was=S.sel===b.dataset.i;S.sel=b.dataset.i;if(was||!S.s[S.sel]){set(S.s[S.sel]+S.step);const c=document.createElement('span');c.className='coin';b.style.position='relative';b.append(c);setTimeout(()=>c.remove(),500)}else draw();leak()};
+$('plus').onclick=()=>set(S.s[S.sel]+S.step);$('minus').onclick=()=>set(S.s[S.sel]-S.step);
+let drag=false;$('erange').oninput=e=>{set(e.target.value,!drag);drag=true};$('erange').onchange=()=>drag=false;
+$('enum').onchange=e=>{set(e.target.value);e.target.value=S.s[S.sel]};
+$('step').onchange=e=>{S.step=+e.target.value;save()};
+$('undo').onclick=()=>{if(S.h.length){S.s=S.h.pop();draw()}};
+$('clear').onclick=()=>{push();S.s=T(IDS.map(()=>0));draw()};
+$('presets').onclick=e=>{const p=e.target.dataset.p;if(p){push();S.s=T(PRE[p]);draw()}};
+$('inc').oninput=e=>{S.inc=+e.target.value;draw()};$('offer').onchange=e=>{S.offer=e.target.checked;draw()};$('paused').onchange=e=>{S.paused=e.target.checked;draw()};
+$('badges').onclick=e=>{const b=e.target.closest('button');if(b)toast(b.dataset.t)};
+$('open').onclick=()=>{$('dlgb').innerHTML=`<h2 style="text-align:center">Your winner is inside</h2><button id="pack">Tap to<br>tear open</button>`;$('dlg').showModal();$('pack').onclick=reveal};
+const reveal=()=>{const r=rank(),x=r[0],y=r[1],cs=IDS.filter(i=>x.e[i]>.01).sort((a,b)=>x.e[b]-x.e[a]).slice(0,4),m=x.e[cs[0]]||1,lk=IDS.filter(i=>S.s[i]>0&&x.e[i]<.01),cf=['#ffcb3d','#e8447f','#1f8fc9','#7d4bd1'],gap=x.c.wv&&!x.wv&&x.base?x.c.wv-x.spend:0;
+ const confetti=Array.from({length:26},(_,i)=>`<i class="cf" style="left:${(i*37)%100}%;background:${cf[i%4]};animation-delay:${(i%9)*.07}s"></i>`).join('');
+ $('dlgb').innerHTML=confetti+`<div class="res"><h2 style="text-align:center">${x.net>0?x.c.n+' wins your race':x.c.n+' loses the least'}</h2><div class="big" style="--c:${x.c.c}"><b class="n" style="font-size:26px">${x.c.n}</b><div><b class="n" style="font-size:36px">${R(x.net)}</b><br>a year after fees</div></div>
+<p>${R(x.rew)} in rewards${x.ms+x.ren?` + ${R(x.ms+x.ren)} yearly bonus`:''} − ${R(x.fee)} fee. ${x.wv&&x.base?'Your spending waives the fee.':!x.base?'It’s free on the current offer.':'The fee includes 18% GST.'}</p>
+<div><h3>Where it earns, per year</h3><div class="cmp">${cs.map(i=>`<span>${NAME[i]}</span><div class="br"><div class="bar" style="--c:${x.c.c};width:${x.e[i]/m*68}%"></div><span>${R(x.e[i]*12)}</span></div>`).join('')}</div></div>
+${lk.length?`<p class="note"><b>Leaks:</b> this card earns nothing on ${lk.map(i=>NAME[i].toLowerCase().replace('airtel','Airtel').replace('indianoil','IndianOil')).join('; ')}.</p>`:''}
+${gap>0?`<p class="note"><b>Fee waiver:</b> you’re about ${R(gap)} a year short. Don’t spend extra just to reach it.</p>`:''}
+${y?`<p><b>Runner-up:</b> ${y.c.n}, ${R(x.net-y.net)} a year behind.${x.net-y.net<500?' That’s close enough to choose on perks.':''}</p>`:''}
+<div class="row"><a href="${x.c.url}" target="_blank" rel="noopener">Check the official terms</a><button id="shut" class="go" style="margin-left:auto">Back to the race</button></div></div>`;
+ $('shut').onclick=()=>$('dlg').close();badge('reveal')};
+const best=()=>{const el=CARDS.filter(c=>!why(c)),on=IDS.filter(i=>S.s[i]>0);let B=null;
+ for(let a=0;a<el.length;a++)for(let b=a+1;b<el.length;b++)for(let m=0;m<1<<on.length;m++){const p=T(IDS.map(()=>0)),q={...p};on.forEach((i,k)=>(m>>k&1?p:q)[i]=S.s[i]);const x=calc(el[a],p),y=calc(el[b],q);if(!B||x.net+y.net>B.net+1e-6)B={net:x.net+y.net,x,y,p,q}}return B};
+$('team').onclick=()=>{$('teamo').innerHTML='<p style="margin-top:12px">Trying every pairing…</p>';setTimeout(()=>{const B=best(),L=rank()[0];if(!B||!sum(S.s)){$('teamo').innerHTML='<p style="margin-top:12px">Add some spending and allow at least two cards.</p>';return}
+ const g=B.net-L.net,f=(x,s)=>`<div><b class="n" style="font-size:20px">${x.c.n}</b><p style="margin-top:6px">${IDS.filter(i=>s[i]>0&&x.e[i]>.01).map(i=>NAME[i]).join('; ')||'Nothing assigned'}</p></div>`;
+ $('teamo').innerHTML=g<1?`<p style="margin-top:12px"><b>One card is enough.</b> No pair beats ${L.c.n} on its own.</p>`:`<div class="pair">${f(B.x,B.p)}${f(B.y,B.q)}</div><p style="margin-top:12px"><b>${R(B.net)} a year together</b>, ${R(g)} more than ${L.c.n} alone.${g<1000?' That may not be worth a second card to manage.':''}</p>`;badge('team')},30)};
+const start=d=>{let o=d&&d.s?d:null;if(!o)try{o=JSON.parse(localStorage.getItem('card-derby'))}catch{}
+ if(o&&o.s){S={...S,...o};S.s=Object.fromEntries(IDS.map(i=>[i,Math.max(0,+S.s[i]||0)]))}badges();draw()};
+start();
+}
+</script>
+</body>
+</html>
